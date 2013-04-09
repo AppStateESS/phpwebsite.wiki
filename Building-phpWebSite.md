@@ -13,13 +13,18 @@ You will need:
 ```
 pear config-set auto_discover 1
 ```
-2. [PHP QA Tools](http://phpqatools.org/), which can be installed from PEAR:
+3. [PHP QA Tools](http://phpqatools.org/), which can be installed from PEAR:
 ```
 pear install pear.phpqatools.org/phpqatools
 ```
-3. [ApiGen](http://apigen.org/), which can also be installed from PEAR:
+4. [ApiGen](http://apigen.org/), which can also be installed from PEAR:
 ```
-    pear install pear.apigen.org/apigen
+pear install pear.apigen.org/apigen
+```
+
+Then, in the root of your phpWebSite working directory:
+```
+ant
 ```
 
 ## Continuous Integration is awesome.  How can I learn more?
