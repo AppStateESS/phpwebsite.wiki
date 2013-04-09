@@ -1,0 +1,26 @@
+# Building phpWebSite
+
+## Why is there a build.xml file?
+
+To compile the software, of course!  Haha, but seriously, compilation is a small part of building a software release.  Since phpWebSite is indeed written in php, you can simply clone the repository into a web root and have a website up and running in short order.  However, if you are interested in developing phpWebSite, you should also write unit tests, document your code properly, and follow good programming practices.  Build.xml is an [Apache Ant](https://ant.apache.org) build script (similar to Makefile for you GNU AutoMake folks).  Ours runs unit tests, generates documentation, and runs code metrics.  We chose Ant since [Jenkins Continuous Integration](https://code.appstate.edu/jenkins) works well with it.
+
+## How can I run your build script?
+
+You will need:
+
+1. [Apache Ant](https://ant.apache.org/), available from your favorite package manager
+2. Configure PEAR to auto_discover repositories:
+```
+pear config-set auto_discover 1
+```
+2. [PHP QA Tools](http://phpqatools.org/), which can be installed from PEAR:
+```
+pear install pear.phpqatools.org/phpqatools
+```
+3. [ApiGen](http://apigen.org/), which can also be installed from PEAR:
+```
+    pear install pear.apigen.org/apigen
+```
+
+## Continuous Integration is awesome.  How can I learn more?
+If you are interested in setting up [Jenkins CI](http://jenkins-ci.org/) so that your own projects can be continuously integrated, I recommend reading [this excellent guide](http://jenkins-php.org/) all about it.  As far as _understanding_ Continuous Integration, best thing to do is just start from the guide and then tweak it as you go.
