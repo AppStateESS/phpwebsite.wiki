@@ -2,7 +2,7 @@
 
 ## Why is there a build.xml file?
 
-To compile the software, of course!  Haha, but seriously, compilation is a small part of building a software release.  Since phpWebSite is indeed written in php, you can simply clone the repository into a web root and have a website up and running in short order.  However, if you are interested in developing phpWebSite, you should also write unit tests, document your code properly, and follow good programming practices.  Build.xml is an [Apache Ant](https://ant.apache.org) build script (similar to Makefile for you GNU AutoMake folks).  Ours runs unit tests, generates documentation, and runs code metrics.  We chose Ant since [Jenkins Continuous Integration](https://code.appstate.edu/jenkins) works well with it.
+To compile the software, of course!  Haha, but seriously, compilation is a small part of building a software release.  Since phpWebSite is indeed written in php, you can simply clone the repository into a web root and have a website up and running in short order.  However, if you are interested in developing phpWebSite, you should also write unit tests, document your code properly, and follow good programming practices.  Build.xml is an [Apache Ant](https://ant.apache.org) build script (analogous to Makefile for you GNU AutoMake folks).  Ours runs unit tests, generates documentation, and runs code metrics.  We chose Ant since [Jenkins Continuous Integration](https://code.appstate.edu/jenkins) works well with it.
 
 ## How can I run your build script?
 
