@@ -4,3 +4,4 @@ Welcome to the phpwebsite wiki!
 * [Contributing](wiki/Contributions)
 * [Deprecation](wiki/Deprecation)
 * [Configuration, Settings, and Preferences](wiki/ConfigSetPref)
+* [Authentication vs Authorization](wiki/Auth)
