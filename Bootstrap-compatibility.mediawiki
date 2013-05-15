@@ -1,5 +1,8 @@
 This page will help you adapt your theme to work with Bootstrap required changes. 1.8.1 will ship just a couple of themes with compatibility examples within. At some point, even those themes will not be included.
 
+=== The Easy Way ===
+As we start converting module templates, we are moving the old copies to a theme names "compat." If you copy that templates/ directory to your own theme, phpWebSite will use those templates instead of the updated ones. Now your theme works as before. Be aware, however, that we assume you will deprecate use of those templates through time.
+
 ===Control Panel===
 The Control Panel has been simplified. No longer a series of divs within divs, it is now just a basic list.
 This said, you may still need your tabs and icons.
