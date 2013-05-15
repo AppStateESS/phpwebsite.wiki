@@ -55,7 +55,8 @@ div.media {
 }
 </pre>
 
-Finally, I am going to make some changes on the MiniAdmin.
+=== MiniAdmin ===
+
 <pre>
 ul.miniadmin-content {
     padding : 5px 5px;
@@ -78,3 +79,6 @@ ul.miniadmin-content li.nav-header {
 </pre>
 
 Again, MiniAdmin has been changed to a simpler list. This will make the components of that list stand out more. Down the road, MiniAdmin will merge with ControlPanel, but we'll cross that plank when we get to it.
+
+=== H1 ===
+Like a certain ring, or maybe the Highlander, there can be only one - header. The H1 tag is reserved for the site name or logo. All other headers should be of H2 or lower in stature (or higher in number). So reduce your theme's header numbers to correspond with the change in templates.
