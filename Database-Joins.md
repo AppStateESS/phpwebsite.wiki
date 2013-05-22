@@ -25,5 +25,8 @@ echo $db->selectQuery();
 </pre>
 The result (in MySQL for this example):
 <pre>
-SELECT `alpha`.`name`, `beta`.`address`, `delta`.`phone` FROM `alpha` INNER JOIN `beta` ON `alpha`.`id` = `beta`.`user_id` INNER JOIN `delta` ON `beta`.`user_id` = `delta`.`user_id`
+SELECT     `alpha`.`name`, `beta`.`address`, `delta`.`phone` 
+FROM       `alpha` 
+INNER JOIN `beta` ON `alpha`.`id` = `beta`.`user_id` 
+INNER JOIN `delta` ON `beta`.`user_id` = `delta`.`user_id`
 </pre>
