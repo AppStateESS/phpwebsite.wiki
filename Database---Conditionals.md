@@ -19,8 +19,6 @@ Next we add a table to the query and grab the result.
 $tbl = $db->addTable('foo');
 </pre>
 
-Here is the setConditional code broken out:
-
 I am grabbing a field from the table. This makes sure that the LEFT side of my conditional is a table column name.
 <pre>
 $id_field = $tbl->getField('id');
