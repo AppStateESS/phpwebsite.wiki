@@ -23,7 +23,7 @@ I am grabbing a field from the table. This makes sure that the LEFT side of my c
 <pre>
 $id_field = $tbl->getField('id');
 </pre>
-I am using getField here instead of addField, which adds the field to the requested result. If I wanted just the tables id column result, I could use addField, but I don't, and the default for tables is that if no addFields are called, use splat (*).
+I am using getField here instead of addField. addField adds the column as a requested query result. If addField is not called, then SELECT * is used by default.
 
 Next we create our Conditional:
 <pre>
