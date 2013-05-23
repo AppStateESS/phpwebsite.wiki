@@ -5,3 +5,4 @@ Welcome to the phpwebsite wiki!
 * [Deprecation](wiki/Deprecation)
 * [Configuration, Settings, and Preferences](wiki/ConfigSetPref)
 * [Authentication vs Authorization](wiki/Auth)
+* [phpWebSite and SELinux](wiki/SELinux) ... yes, it actually works with SELinux!
