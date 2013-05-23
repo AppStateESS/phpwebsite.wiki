@@ -1,0 +1,1 @@
+* If you have copied defines.dist.php to defines.php, please merge in changes from defines.dist.php as new options have been added.
