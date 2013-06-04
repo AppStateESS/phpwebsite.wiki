@@ -34,7 +34,7 @@ ant
 * ```ant pdepend``` runs PHP Dependencies on phpWebSite
 * ```ant phpmd``` runs PHP Mess Detector on phpWebSite
 * ```ant phpcs``` runs PHP CheckStyle on phpWebSite, yet another good idea if you want to submit a pull request.
-* ```ant apigen``` runs APIGen, a documentation generator, on phpWebSite.  You should run this as well if for no other reason to make sure things are properly namespaced.
+* ```ant apigen``` runs APIGen, a documentation generator, on phpWebSite.  For Pull Requests, your code should be well-documented and properly namespaced, and this step will help make such things apparent.
 * ```ant tarball``` builds a phpWebSite tarball
 * ```ant rpm``` builds a phpWebSite RPM - NOTE: RPM configuration is pretty custom tailored to our internal setup at this time and may not do what you want.  You should probably take a look at the .spec file before building an RPM.
 * ```ant build``` is the default target when you run ant, and runs the above in more or less that order, and does not automatically build a tarball or RPM.
