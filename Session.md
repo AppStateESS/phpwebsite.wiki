@@ -19,4 +19,4 @@ if (isset($session->foo)) {
 unset($session->foo);
 </pre>
 
-If a session variable is not set (or unset) and get is called on it an exception will be called.
+If a session variable is not set (or unset) and get is called on it an exception will be thrown.
