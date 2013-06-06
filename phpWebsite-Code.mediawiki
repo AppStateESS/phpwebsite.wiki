@@ -1,5 +1,5 @@
 Since 1.8.0, phpWebSite has started to rebuild its core framework. As we move forward, we will be replacing old "core" classes as well as rewriting major modules (Users, Controlpanel, Layout, etc.). See below to learn about using some of these new tools.
 
-Database
-* [Joins](wiki/Database-Joins)
-* [Conditionals](wiki/Database-Conditionals)
+===Database===
+* [[Database-Joins|Joins]]
+* [[Database-Conditionals|Conditionals]]
