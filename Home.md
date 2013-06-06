@@ -6,3 +6,4 @@ Welcome to the phpwebsite wiki!
 * [Configuration, Settings, and Preferences](wiki/ConfigSetPref)
 * [Authentication vs Authorization](wiki/Auth)
 * [phpWebSite and SELinux](wiki/SELinux)
+* [phpWebSite Code](wiki/phpWebsite-Code)
