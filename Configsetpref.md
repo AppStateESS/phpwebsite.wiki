@@ -17,6 +17,7 @@ Some examples of settings:
  * Theme
  * Authn/authz scripts, which can each also have their own settings of course
  * How many blog posts to show on front page
+ * Which CAPTCHA plug-in to use
 
 # Preferences
 These are things that the end-user can change about their personal experience, and are tied to that specific user.  It can be a preference that only affects that particular user, such as which editor you want to use to edit HTML; or it can be a preference that affects things related to that user, such as how their name is shown when someone views content that the user created.
