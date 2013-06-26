@@ -7,3 +7,4 @@ Welcome to the phpwebsite wiki!
 * [Authentication vs Authorization](wiki/Auth)
 * [phpWebSite and SELinux](wiki/SELinux)
 * [phpWebSite Code](wiki/phpWebsite-Code)
+* [Theme updates](wiki/theme-updates)
