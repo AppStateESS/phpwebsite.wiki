@@ -65,5 +65,28 @@ The first example we will use is a static listing of rows.
 </pre>
 
 Construct a new Pager. Use setId to tell Pager which pager to update.
-Use setHeaders to inform Pager what you are planning to sort. Note: you can have other headers in your template, but since you aren't sorting them, do not include them.
+Use setHeaders to inform Pager what you are planning to sort. If you send an associative array here, the key of the array will be checked as the header and the value will be displayed on the pager. Note: you can have other headers in your template, but since you aren't sorting them, do not include them.
 Next, set the rows you want using setRows. Finally, getJson to get the data object you will import into getJsonView. If all goes well, your rows and headers will be imported into your template via Ajax. Pagination and sorting will be handled automatically.
+
+Much of your Pager experience will involve the database. For this interaction, use the DatabasePager class.
+
+<pre>
+protected function getJsonView($data, \Request $request)
+    {
+          $db = \Database::newDB();
+          $users = $db->addTable('pets');
+
+          $pager = new \DatabasePager($db);
+          $pager->setId('pet-list');
+          $pager->setHeaders(array('animal' => 'Animal', 'name' => 'Name', 'color' => 'Color'));
+          $tbl_headers['animal'] = $users->getField('animal');
+          $tbl_headers['name'] = $users->getField('name');
+          $tbl_headers['color'] = $users->getField('color');
+          $pager->setTableHeaders($tbl_headers);
+
+          $data = $pager->getJson();
+          return parent::getJsonView($data, $request);
+    }
+</pre>
+
+DatabasePager is an extension of Pager that requires a little more information to function properly. Use the setTableHeaders method to associate the header names to table column fields. This will facilitate proper sorting.
