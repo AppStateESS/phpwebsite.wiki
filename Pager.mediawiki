@@ -49,17 +49,21 @@ The first example we will use is a static listing of rows.
 <pre>
  protected function getJsonView($data, \Request $request)
     {
-        $rows[] = array('animal' => 'dog', 'name' => 'Lassie', 'color' => 'Brown and white', 'action' => 'do this');
-        $rows[] = array('animal' => 'dog', 'name' => 'Beethoven', 'color' => 'Brown and white', 'action' => 'do that');
+        $rows[] = array('animal' => 'dog', 'name' => 'Lassie', 'color' => 'Brown and white');
+        $rows[] = array('animal' => 'dog', 'name' => 'Beethoven', 'color' => 'Brown and white');
         $rows[] = array('animal' => 'cat', 'name' => 'Meow Se Tung', 'color' => 'Black');
         $rows[] = array('animal' => 'bird', 'name' => 'Tweety', 'color' => 'Yellow');
         $rows[] = array('animal' => 'mouse', 'name' => 'Mickey', 'color' => 'White and black');
         $rows[] = array('animal' => 'mongoose', 'name' => 'Ricki Ticki Tavi', 'color' => 'Brown');
         $pager = new \Pager;
-        $pager->setHeaders(array('animal', 'name', 'color'));
         $pager->setId('pet-list');
+        $pager->setHeaders(array('animal', 'name', 'color'));
         $pager->setRows($rows);
         $data = $pager->getJson();
         return parent::getJsonView($data, $request);
 }
 </pre>
+
+Construct a new Pager. Use setId to tell Pager which pager to update.
+Use setHeaders to inform Pager what you are planning to sort. Note: you can have other headers in your template, but since you aren't sorting them, do not include them.
+Next, set the rows you want using setRows. Finally, getJson to get the data object you will import into getJsonView. If all goes well, your rows and headers will be imported into your template via Ajax. Pagination and sorting will be handled automatically.
