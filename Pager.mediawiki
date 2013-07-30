@@ -43,3 +43,23 @@ Sorting the columns of information occurs in "pager-header" class node. Make sur
 
 Finally, the rows themselves appear in the "pager-row" by using the "pager-column" nodes. Again, it is important the at the column names appear as classes in the pager-column. You only need to give a single example row. The Pager will use it as a stamp for the remaining rows.
 
+The Pager will now attempt to access your controller's JSON view. This view should exist at the same url used to access the html view.
+
+The first example we will use is a static listing of rows.
+<pre>
+ protected function getJsonView($data, \Request $request)
+    {
+        $rows[] = array('animal' => 'dog', 'name' => 'Lassie', 'color' => 'Brown and white', 'action' => 'do this');
+        $rows[] = array('animal' => 'dog', 'name' => 'Beethoven', 'color' => 'Brown and white', 'action' => 'do that');
+        $rows[] = array('animal' => 'cat', 'name' => 'Meow Se Tung', 'color' => 'Black');
+        $rows[] = array('animal' => 'bird', 'name' => 'Tweety', 'color' => 'Yellow');
+        $rows[] = array('animal' => 'mouse', 'name' => 'Mickey', 'color' => 'White and black');
+        $rows[] = array('animal' => 'mongoose', 'name' => 'Ricki Ticki Tavi', 'color' => 'Brown');
+        $pager = new \Pager;
+        $pager->setHeaders(array('animal', 'name', 'color'));
+        $pager->setId('pet-list');
+        $pager->setRows($rows);
+        $data = $pager->getJson();
+        return parent::getJsonView($data, $request);
+}
+</pre>
