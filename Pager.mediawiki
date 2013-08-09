@@ -90,3 +90,19 @@ protected function getJsonView($data, \Request $request)
 </pre>
 
 DatabasePager is an extension of Pager that requires a little more information to function properly. Use the setTableHeaders method to associate the header names to table column fields. This will facilitate proper sorting.
+
+===Working with Rows===
+There are two methods to manipulate the row output which will allow you to perform actions upon them.
+
+The first method is to give each row a "row-id." In your JSON view function, use Pager's setRowIdColumn method. For example:
+<pre>
+$rows[] = array('animal' => 'mouse', 'name' => 'Mickey', 'color' => 'White and 
+$rows[] = array('animal' => 'mongoose', 'name' => 'Ricki Ticki Tavi', 'color' => 'Brown');
+$pager = new \Pager;
+$pager->setId('pet-list');
+$pager->setHeaders(array('animal', 'name', 'color'));
+$pager->setRows($rows);
+$pager->setRowIdColumn('animal');
+$data = $pager->getJson();
+return parent::getJsonView($data, $request);
+</pre>
