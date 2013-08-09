@@ -106,3 +106,39 @@ $pager->setRowIdColumn('animal');
 $data = $pager->getJson();
 return parent::getJsonView($data, $request);
 </pre>
+
+Using a portion of the above template, you need to add the row-id using a data attribute:
+<pre>
+        <tbody class="pager-body">
+            <tr class="pager-row" data-row-id="">
+                <td class="pager-column animal"></td>
+                <td class="pager-column name"></td>
+                <td class="pager-column color"></td>
+            </tr>
+        </tbody>
+</pre>
+
+Now, when the rows are returned in the JSON object, the data-row-id attribute will contain the result of the column you set in setRowIdColumn. Now you could use jquery, for example, to pull that attribute:
+<pre>
+$('.pager-row').click(function(){
+    alert($(this).data('rowId'));
+});
+</pre>
+
+The second method of manipulating the row results is to set a callback:
+<pre>
+ $pager->setCallback(array('PetController', 'addNewColumn'));
+ // works like call_user_func()
+</pre>
+
+Now, after the rows have been collected, the PetController::addNewColumn method will receive each row array as a parameter. In return, the method should return the altered row:
+<pre>
+class PetController {
+    public static function addNewColumn($row_array) {
+        $row_array['animal'] = strtoupper($row_array['animal']);
+        return $row_array;
+    }
+}
+</pre>
+
+
