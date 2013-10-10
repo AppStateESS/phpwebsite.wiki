@@ -35,7 +35,10 @@ The prepare function just includes the pager javascript. Your html template shou
 </div>
 </pre>
 
-Make sure you have a block node (like &lt;div&gt;) surrounding your pager html. This block MUST have a distinct id and the class "pager-listing". The data field (data-rpp="10") indicates how many "rows per page" should be shown.
+Make sure you have a block node (like &lt;div&gt;) surrounding your pager html. This block MUST have a distinct id and the class "pager-listing". The data field (data-rpp="10") indicates how many "rows per page" should be shown. Pager will call the current url the pager is on by default. If you want to use a custom url to collect the pager data then your pager-listing needs a pager-url data attribute, like so:
+<pre>
+<div class="pager-listing" id="pet-list" data-rpp="10" data-pager-url="modulename/jsonpath/">
+</pre>
 
 In this example, the next required node is "pager-search." This will create a search box for the pager. The last UI requirement is near the bottom. The "pagination" class node will contain a listing of pages the user can navigate through.
 
@@ -140,5 +143,4 @@ class PetController {
     }
 }
 </pre>
-
 
