@@ -33,27 +33,25 @@ INNER JOIN `delta` ON `beta`.`user_id` = `delta`.`user_id`
 
 For more advanced joins, you will need to use the joinResources method instead.
 
-Here is a multiple conditional set up:
+Here is a multiple conditional set up on the same table to get a max versioned row:
 <pre>
 $db = Database::newDB();
 
-$alpha = $db->addTable('alpha');
-$alpha->addField('name');
+$alpha1 = $db->addTable('alpha', 't1');
+$alpha2 = $db->buildTable('alpha', 't2');
 
-$beta = $db->addTable('beta');
-$beta->addField('address');
+$c1 = $alpha1->getFieldConditional('id', $alpha2->getField('id'));
+$c2 = $alpha1->getFieldConditional('revision', $alpha2->getField('revision'), '<');
 
-$c1 = $alpha->getFieldConditional('id', $beta->getField('alpha_id'));
-$c2 = $alpha->getFieldConditional('revision', $beta->getField('revision'), '>');
-
-$db->joinResources($alpha, $beta, 'inner', new \Database\Conditional($c1, $c2, 'and'));
+$db->joinResources($alpha1, $alpha2, 'inner', new \Database\Conditional($c1, $c2, 'and'));
 
 echo $db->selectQuery();
 </pre>
 The result:
 <pre>
-SELECT `alpha`.`name`, `beta`.`address` 
-FROM   `alpha` INNER JOIN `beta` 
-           ON ((`alpha`.`id` = `beta`.`alpha_id`) 
-              AND (`alpha`.`revision` > `beta`.`revision`))
+SELECT t1.* 
+FROM   `alpha` AS t1 
+           INNER JOIN `alpha` AS t2 
+               ON ((`t1`.`id` = `t2`.`id`) 
+                   AND (`t1`.`revision` < `t2`.`revision`))
 </pre>
