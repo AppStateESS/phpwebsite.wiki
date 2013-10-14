@@ -49,5 +49,11 @@ $c2 = $alpha->getFieldConditional('revision', $beta->getField('revision'), '>');
 $db->joinResources($alpha, $beta, 'inner', new \Database\Conditional($c1, $c2, 'and'));
 
 echo $db->selectQuery();
-
+</pre>
+The result:
+<pre>
+SELECT `alpha`.`name`, `beta`.`address` 
+FROM   `alpha` INNER JOIN `beta` 
+           ON ((`alpha`.`id` = `beta`.`alpha_id`) 
+              AND (`alpha`.`revision` > `beta`.`revision`))
 </pre>
