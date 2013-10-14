@@ -41,3 +41,27 @@ You can pair conditionals up as much as you like. In the end, you will just have
 $db->setConditional($conditional);
 $result = $db->select();
 </pre>
+
+If you want to use a subselect:
+<pre>
+$db = Database::newDB();
+$alpha = $db->addTable('alpha');
+$alpha->addField('id');
+$ss = new \Database\SubSelect($db, 't1');
+
+$db2 = Database::newDB();
+$beta = $db2->addTable('beta');
+
+$c1 = $beta->getFieldConditional('alpha_id', $ss, 'in');
+$db2->setConditional($c1);
+
+echo $db2->selectQuery();
+</pre>
+
+The result:
+<pre>
+SELECT `beta`.* 
+FROM   `beta` 
+WHERE (`beta`.`alpha_id` 
+      IN (SELECT `alpha`.`id` FROM `alpha`))
+</pre>
