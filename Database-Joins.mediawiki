@@ -55,3 +55,28 @@ FROM   `alpha` AS t1
                ON ((`t1`.`id` = `t2`.`id`) 
                    AND (`t1`.`revision` < `t2`.`revision`))
 </pre>
+
+Here is an example of a join on a subselect:
+<pre>
+$db = Database::newDB();
+$beta = $db->addTable('beta');
+$beta->addField('alpha_id');
+$ss = new \Database\SubSelect($db, 't1');
+
+$db2 = Database::newDB();
+$alpha = $db2->addTable('alpha', 't2');
+
+$c1 = $alpha->getFieldConditional('id', $ss->getField('alpha_id'));
+
+$db2->joinResources($alpha, $ss, 'left', $c1);
+
+echo $db2->selectQuery();
+</pre>
+
+The result:
+<pre>
+SELECT t2.* 
+FROM   `alpha` AS t2 
+       LEFT OUTER JOIN (SELECT `beta`.`alpha_id` FROM `beta`) AS t1 
+           ON (`t2`.`id` = t1.`alpha_id`)
+</pre>
