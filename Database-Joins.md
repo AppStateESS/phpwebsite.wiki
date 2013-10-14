@@ -1,4 +1,4 @@
-Adding joins to your DB object is simple.
+Adding a simple two table field join is simple.
 
 <pre>
 $db = Database::newDB();
@@ -29,4 +29,25 @@ SELECT     `alpha`.`name`, `beta`.`address`, `delta`.`phone`
 FROM       `alpha` 
 INNER JOIN `beta` ON `alpha`.`id` = `beta`.`user_id` 
 INNER JOIN `delta` ON `beta`.`user_id` = `delta`.`user_id`
+</pre>
+
+For more advanced joins, you will need to use the joinResources method instead.
+
+Here is a multiple conditional set up:
+<pre>
+$db = Database::newDB();
+
+$alpha = $db->addTable('alpha');
+$alpha->addField('name');
+
+$beta = $db->addTable('beta');
+$beta->addField('address');
+
+$c1 = $alpha->getFieldConditional('id', $beta->getField('alpha_id'));
+$c2 = $alpha->getFieldConditional('revision', $beta->getField('revision'), '>');
+
+$db->joinResources($alpha, $beta, 'inner', new \Database\Conditional($c1, $c2, 'and'));
+
+echo $db->selectQuery();
+
 </pre>
