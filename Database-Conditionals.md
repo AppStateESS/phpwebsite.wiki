@@ -3,7 +3,8 @@ To create a conditional using the Global Database class:
 <pre>
 $db = \Database::newDB();
 $tbl = $db->addTable('foo');
-$conditional = $db->createConditional($tbl->getField('id'), 1, '=');
+$id_field = $tbl->getField('id');
+$conditional = $db->createConditional($id_field, 1, '=');
 $db->setConditional($conditonal);
 $result = $db->select();
 </pre>
