@@ -14,7 +14,7 @@ $db->setConditional($conditonal);
 $result = $db->select();
 </pre>
 
-Lets break this down.
+Let's break this down.
 
 First create the DB object
 <pre>
