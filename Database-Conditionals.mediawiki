@@ -71,7 +71,7 @@ $db_object->setConditional($db_object->createConditional($conditional1, $conditi
 There is also a table field shortcut for adding conditionals.
 <pre>
 $db = \Database::newDB();
-$tbl = $db->addTable('foo')->addFieldConditional('id', 1);
+$db->addTable('foo')->addFieldConditional('id', 1);
 // The above replaces the commented below:
 //$id_field = $tbl->getField('id');
 //$conditional = $db->createConditional($id_field, 1, '=');
