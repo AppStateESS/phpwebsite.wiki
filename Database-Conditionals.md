@@ -3,7 +3,8 @@ To create a conditional using the Global Database class:
 <pre>
 $db = \Database::newDB();
 $tbl = $db->addTable('foo');
-$db->setConditional(new \Database\Conditional($tbl->getField('id'), 1, '='));
+$conditional = $db->createConditional($tbl->getField('id'), 1, '=');
+$db->setConditional($conditonal);
 $result = $db->select();
 </pre>
 
@@ -27,13 +28,13 @@ I am using getField here instead of addField. addField adds the column as a requ
 
 Next we create our Conditional:
 <pre>
-$conditional = new \Database\Conditional($id_field, 1, '=');
+$conditional = $db->createConditional($id_field, 1, '=');
 </pre>
 Here I am setting the id field to equal 1. I don't have to stop here. I could start nesting conditionals:
 <pre>
 // example nesting
-$conditional2 = new \Database\Conditional($tbl->getField('bar'), 'alpha', '=');
-$nested_conditional = new \Database\Conditional($conditional, $conditional2, 'and');
+$conditional2 = $db->createConditional($tbl->getField('bar'), 'alpha', '=');
+$nested_conditional = $db->createConditional($conditional, $conditional2, 'and');
 </pre>
 
 You can pair conditionals up as much as you like. In the end, you will just have one conditional that you set in the DB object.
