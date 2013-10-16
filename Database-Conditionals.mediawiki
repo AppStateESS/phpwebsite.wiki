@@ -1,6 +1,11 @@
 To create a conditional using the Global Database class:
 
 <pre>
+$conditional = new \Database\Conditional($db_object, $left_side, $right_side, $operator);
+</pre>
+
+In our first example, we are going to skip using the above and instead use the createConditional method:
+<pre>
 $db = \Database::newDB();
 $tbl = $db->addTable('foo');
 $id_field = $tbl->getField('id');
