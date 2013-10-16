@@ -44,6 +44,36 @@ $db->setConditional($conditional);
 $result = $db->select();
 </pre>
 
+The above insures you get the exact conditional statement you need but there are some shortcuts.
+
+If you want a Conditional based on a table field comparison:
+<pre>
+$operator =  '='; // or >, <, in, not in, etc.
+$conditional = $table_object->getFieldConditional('column_name', 'comparison_value', $operator);
+</pre>
+
+If you know all your conditionals are going to be compared with 'AND', you can 'add' them to the database object instead of using 'set';
+
+<pre>
+$db_object->addConditional($conditional1);
+$db_object->addConditional($conditional2);
+</pre>
+This would be the same as:
+<pre>
+$db_object->setConditional($db_object->createConditional($conditional1, $conditional2, 'and'));
+</pre>
+
+There is also a table field shortcut. Using the same 
+<pre>
+$db = \Database::newDB();
+$tbl = $db->addTable('foo')->addFieldConditional('id', 1);
+// The above replaces the commented below:
+//$id_field = $tbl->getField('id');
+//$conditional = $db->createConditional($id_field, 1, '=');
+//$db->setConditional($conditonal);
+$result = $db->select();
+</pre>
+
 If you want to use a subselect:
 <pre>
 $db = Database::newDB();
