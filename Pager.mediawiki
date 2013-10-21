@@ -130,12 +130,14 @@ $('.pager-row').click(function(){
 
 The second method of manipulating the row results is to set a callback:
 <pre>
+ // Make sure the class name contains the correct namespace.
  $pager->setCallback(array('PetController', 'addNewColumn'));
  // works like call_user_func()
 </pre>
 
 Now, after the rows have been collected, the PetController::addNewColumn method will receive each row array as a parameter. In return, the method should return the altered row:
 <pre>
+
 class PetController {
     public static function addNewColumn($row_array) {
         $row_array['animal'] = strtoupper($row_array['animal']);
