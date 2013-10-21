@@ -61,6 +61,8 @@ The first example we will use is a static listing of rows.
         $pager = new \Pager;
         $pager->setId('pet-list');
         $pager->setHeaders(array('animal', 'name', 'color'));
+        // if an associative array is not set, the column names will be uppercased. To set your own
+        // headers, send an array like array('animal'=>'Animal type', 'name'=>'Name', 'color'=>'Hue');
         $pager->setRows($rows);
         $data = $pager->getJson();
         return parent::getJsonView($data, $request);
