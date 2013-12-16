@@ -43,7 +43,7 @@ $alpha2 = $db->buildTable('alpha', 't2');
 $c1 = $alpha1->getFieldConditional('id', $alpha2->getField('id'));
 $c2 = $alpha1->getFieldConditional('revision', $alpha2->getField('revision'), '<');
 
-$db->joinResources($alpha1, $alpha2, 'inner', new \Database\Conditional($c1, $c2, 'and'));
+$db->joinResources($alpha1, $alpha2, new \Database\Conditional($c1, $c2, 'and'), 'inner');
 
 echo $db->selectQuery();
 </pre>
@@ -68,7 +68,7 @@ $alpha = $db2->addTable('alpha', 't2');
 
 $c1 = $alpha->getFieldConditional('id', $ss->getField('alpha_id'));
 
-$db2->joinResources($alpha, $ss, 'left', $c1);
+$db2->joinResources($alpha, $ss, $c1, 'left');
 
 echo $db2->selectQuery();
 </pre>
