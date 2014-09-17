@@ -70,7 +70,7 @@ The first example we will use is a static listing of rows.
 </pre>
 
 Construct a new Pager. Use setId to tell Pager which pager to update.
-Use setHeaders to inform Pager what you are planning to sort. If you send an associative array here, the key of the array will be checked as the header and the value will be displayed on the pager. //Note: you can have other headers in your template, but since you aren't sorting them, do not include them.//
+Use setHeaders to inform Pager what you are planning to sort. If you send an associative array here, the key of the array will be checked as the header and the value will be displayed on the pager. <strong>Note: you can have other headers in your template, but since you aren't sorting them, do not include them.</strong>
 Next, set the rows you want using setRows. Finally, getJson to get the data object you will import into getJsonView. If all goes well, your rows and headers will be imported into your template via Ajax. Pagination and sorting will be handled automatically.
 
 Much of your Pager experience will involve the database. For this interaction, use the DatabasePager class.
