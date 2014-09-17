@@ -148,3 +148,18 @@ class PetController {
 }
 </pre>
 
+===Javascript Callback===
+To have a bit of Javascript called when the Pager displays its data, you will need to set the callback variable on the Pagers object.
+<pre>
+var runOnLoad = function()
+{
+    $('.pager-row').click(function() {
+        console.log($(this).data('rowId'));
+    });
+}
+
+$(document).ready(function () {
+    Pagers.callback = runOnLoad;
+});
+
+</pre>
