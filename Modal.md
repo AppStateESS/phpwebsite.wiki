@@ -1,4 +1,5 @@
 PHP
+
     $id = 'my-modal';
     $content = 'This is the modal body';
     $title = 'This is the title of the modal';
@@ -9,10 +10,12 @@ PHP
     echo $template;
 
 template.html
+
     <button id="open-modal">Open Modal</button>
     <?=$modal?>
 
 Javascript
+
     $(window).load(function() {
         $('#open-modal').click(function(){
             $('#my-modal').show();
