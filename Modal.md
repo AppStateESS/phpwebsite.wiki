@@ -18,7 +18,7 @@ Javascript
 
     $(window).load(function() {
         $('#open-modal').click(function(){
-            $('#my-modal').show();
+            $('#my-modal').modal('show');
         });
     });
     
