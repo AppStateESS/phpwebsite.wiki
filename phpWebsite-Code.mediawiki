@@ -6,3 +6,4 @@ Since 1.8.0, phpWebSite has started to rebuild its core framework. As we move fo
 ** [[Database-Conditionals|Conditionals]]
 * [[Session]]
 * [[Pager]]
+* [[Modal]]
