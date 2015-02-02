@@ -46,6 +46,7 @@ Sorting the columns of information occurs in "pager-header" class node. Make sur
 
 Finally, the rows themselves appear in the "pager-row" by using the "pager-column" nodes. Again, it is important that the column names appear as classes in the pager-column. You only need to give a single example row. The Pager will use it as a stamp for the remaining rows.
 
+===The Feed===
 The Pager will now attempt to access your controller's JSON view. This view should exist at the same url used to access the html view.
 
 The first example we will use is a static listing of rows.
@@ -95,6 +96,19 @@ protected function getJsonView($data, \Request $request)
 </pre>
 
 DatabasePager is an extension of Pager that requires a little more information to function properly. Use the setTableHeaders method to associate the header names to table column fields. This will facilitate proper sorting.
+
+=== Searching ===
+Which columns to search are set two ways. First, when you set your headers, these are pushed onto the allowed search column stack. If you want to remove a header as a search column call:
+<pre>
+$pager->removeSearchColumn('color');
+</pre>
+
+If you want to add additional search columns that are not headers the second way to add one is to use:
+<pre>
+$pager->addSearchColumn('shape', 'Shape');
+// or
+$pager->addSearchColumn(array('shape'=>'Shape'));
+</pre>
 
 ===Working with Rows===
 There are two methods to manipulate the row output which will allow you to perform actions upon them.
