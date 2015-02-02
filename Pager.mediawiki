@@ -1,5 +1,7 @@
-There are two sides to Pager: the display and the feed. The display occurs in your controller's HTML view.
+There are two sides to Pager: the presentation and the feed.
 
+== The Presentation ==
+The presentation occurs in your controller's HTML view.
 <pre>
     public function getHtmlView($data, \Request $request)
     {
@@ -46,7 +48,7 @@ Sorting the columns of information occurs in "pager-header" class node. Make sur
 
 Finally, the rows themselves appear in the "pager-row" by using the "pager-column" nodes. Again, it is important that the column names appear as classes in the pager-column. You only need to give a single example row. The Pager will use it as a stamp for the remaining rows.
 
-===The Feed===
+==The Feed==
 The Pager will now attempt to access your controller's JSON view. This view should exist at the same url used to access the html view.
 
 The first example we will use is a static listing of rows.
