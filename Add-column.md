@@ -1,6 +1,6 @@
 <pre>
 $db = \Database::newDB();
-$t = $db->addTable();
-$dt = new \Database\Datatype\Smallint($t, 'foo');
+$t = $db->addTable('foo');
+$dt = new \Database\Datatype\Smallint($t, 'bar');
 $dt->add();
 </pre>
