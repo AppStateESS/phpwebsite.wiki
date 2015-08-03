@@ -18,4 +18,10 @@ $created->setIsNull(true);
 
 // Call create method
 $foo->create();
+
+/******* Create a new column on existing table ********/
+$t1 = $db->addTable('foo');
+$dt = $t1->addDataType('bar', 'smallint');
+$dt->setDefault(0);
+$dt->add();
 </pre>
