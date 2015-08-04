@@ -5,6 +5,12 @@ PHP
     $title = 'This is the title of the modal';
     $modal = new \Modal($id, $content, $title);
 
+    // wider modal
+    // $modal->sizeLarge();
+
+    // slimmer modal
+    // $modal->sizeSmall();
+
     $modal->addButton('<button id="do-something">Do something</button>');
     $template = \Template(array('modal'=>$modal), 'template.html');
     echo $template;
