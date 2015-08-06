@@ -33,7 +33,8 @@ The prepare function just includes the pager javascript. Your html template shou
             </tr>
         </tbody>
     </table>
-    <div id="page-list" class="pagination pagination-centered"></div>
+    <div class="page-list pagination pagination-centered"></div>
+    <div class="page-limit"></div>
 </div>
 </pre>
 
