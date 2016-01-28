@@ -1,3 +1,3 @@
     $db = \Database::getDB();
-    $tbl = $db->getTable();
+    $tbl = $db->addTable();
     $tbl->renameField($tbl->getField('foo'), 'bar');
