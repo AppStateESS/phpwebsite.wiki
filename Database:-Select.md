@@ -10,6 +10,7 @@ Alternate selects
     while ($first_column_result = $db->selectColumn(0)) {
         ...
     }
+
     $single_row = $db->selectOneRow();
 
     echo $db->selectQuery(); // see what the sql string is going to before the query
