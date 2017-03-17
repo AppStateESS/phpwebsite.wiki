@@ -1,7 +1,7 @@
 <pre>
-$db = \Database::getDB();
+$db = \phpws2\Database::getDB();
 $tbl = $db->addTable('foo');
-$newdt = new \Database\Datatype\Varchar($tbl, 'no_matter', 5);
+$newdt = new \phpws2\Database\Datatype\Varchar($tbl, 'no_matter', 5);
 $tbl->alter($tbl->getDataType('bar'), $newdt);
 </pre>
 
