@@ -5,8 +5,8 @@ The presentation occurs in your controller's HTML view.
 <pre>
     public function getHtmlView($data, \Request $request)
     {
-        \Pager::prepare();
-        $template = new \Template;
+        \phpws2\Pager::prepare();
+        $template = new \phpws2\Template;
         $template->setModuleTemplate('your_module', 'templateSubDirectory/Pager_Template_file.html');
         return $template;
     }
@@ -63,7 +63,7 @@ The first example we will use is a static listing of rows.
         $rows[] = array('animal' => 'bird', 'name' => 'Tweety', 'color' => 'Yellow');
         $rows[] = array('animal' => 'mouse', 'name' => 'Mickey', 'color' => 'White and black');
         $rows[] = array('animal' => 'mongoose', 'name' => 'Ricki Ticki Tavi', 'color' => 'Brown');
-        $pager = new \Pager;
+        $pager = new \phpws2\Pager;
         $pager->setId('pet-list');
         $pager->setHeaders(array('animal', 'name', 'color'));
         // if an associative array is not set, the column names will be uppercased. To set your own
@@ -84,10 +84,10 @@ Much of your Pager experience will involve the database. For this interaction, u
 <pre>
 protected function getJsonView($data, \Request $request)
     {
-          $db = \Database::newDB();
+          $db = \phpws2\Database::newDB();
           $users = $db->addTable('pets');
 
-          $pager = new \DatabasePager($db);
+          $pager = new \phpws2\DatabasePager($db);
           $pager->setId('pet-list');
           $pager->setHeaders(array('animal' => 'Animal', 'name' => 'Name', 'color' => 'Color'));
           $tbl_headers['animal'] = $users->getField('animal');
