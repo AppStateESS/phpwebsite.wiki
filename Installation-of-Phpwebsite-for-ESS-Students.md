@@ -16,7 +16,7 @@ Note: you will have to do this every time you start up your machine.
 1. head to `localhost:8080` and initialize a config
 Note: At this point you may need to adjust your permissions on the folders within your phpwebsite directory. change permissions by `chmod 755` to the corresponding folders.
 2. Follow the configuration instructions. 
-Note: for the ones using docker and phpwebsite as a development build while configuring, note that your database location will not be localhost. There are three running containers: one for web, one for mysql, and one for postgresql. If you want mysql then the host will be `mysql_db` port 4306 otherwise use `postgres_db` port 5432.
+Note: for the ones using docker and phpwebsite as a development build while configuring, note that your database location will not be localhost. There are three running containers: one for web, one for mysql, and one for postgresql. If you want mysql then the host will be `mysql_db` port `4306` otherwise use `postgres_db` port `5432`.
 3. If you encounter an error with install you may have to delete your config file from the config folder in order to attempt the install again.
 ## Using Modules
 * This is a good time to install [Node](https://nodejs.org)
